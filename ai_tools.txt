@@ -1,0 +1,156 @@
+* PHPStan for static code analysis
+* Laravel Debugbar for runtime debugging
+* Sentry.io for error tracking
+* Laravel Security Checker for vulnerability assessment
+* Vue.js DevTools for frontend debugging
+
+(differet version now install this ai tolls now Currently i am using  )
+(PHP version 7.4.33 and LARAVLE version 5.8.38)
+
+1. PHPStan 
+Purpose : Static code analysis
+o detect mistakes early in your code, such as:
+
+Wrong variable types
+Missing functions
+Deprecated methods (common when upgrading Laravel)
+how used this:
+in terminal :  (boht install first is php + other is larvel finding) 
+note: every larvel command must be with its original laravel pakj
+
+   composer require --dev phpstan/phpstan                     (done)
+
+
+stp2 : vendor/bin/phpstan analyse app         (if show lilmit problem) 
+ 
+   if the limit is small then 
+
+step 3 : php -d memory_limit=8G vendor\bin\phpstan analyse .
+
+
+php -d memory_limit=9G vendor/bin/phpstan analyse app/ routes/ database/ --memory-limit=9G
+
+
+
+
+
+
+step 4: php vendor\bin\phpstan analyse .
+
+(you will see this  properly complete all error in your terminal where all in app all php file )
+
+# If using Laravel, also install Larastan for Laravel support:
+
+composer require --dev nunomaduro/larastan                (not running php 7.4.33 and larvel 5.8)
+
+
+
+
+
+
+
+
+
+
+2. Laravel Debugbar – Runtime Debugging
+Adds a debug toolbar to your app during development.
+Shows info about queries, routes, views, session data, etc
+
+  official:      composer require barryvdh/laravel-debugbar --dev   (not running php 7.4.33 and larvel 5.8))
+
+this command  support this 7.4.33 and larvel 5.8
+
+support command:   composer require --dev barryvdh/laravel-debugbar:^3.4     (run successfully )
+
+After that: "php artisan vendor:publish --provider="Sentry\Laravel\ServiceProvider" (for view error)
+
+
+
+
+3.  Sentry.io 
+entry.io is an error tracking and performance monitoring tool for developers.
+It helps you see every error, crash, or performance issue happening in your Laravel (or any) application — in real time — even after your site is live.
+Think of it like a security camera for your web app — it watches your code and immediately alerts you when something breaks or slows down. 🚨
+Tracks errors and exceptions in production (and development).
+Provides detailed stack traces, user context, and environment info.
+
+example: used this
+magine This Simple Example:
+You made a website — for example:
+https://myrestaurantapp.com
+Everything works fine.
+Then one day, something goes wrong in your code — for example:public function showMenu($id) {
+    $menu = Menu::find($id);
+    return $menu->price; // ❌ but $menu is null, so error happens
+}
+
+
+Now a user visits your website, and boom 💥
+“500 Internal Server Error”
+
+After you install and connect Sentry.io with your Laravel app:
+A user visits your website.
+If any error or exception happens in your code (like a bug, typo, or crash),
+Sentry automatically sends the error details to your Sentry dashboard online  ('wher you connect this app');
+You can open your Sentry.io
+ account and see exactly what went wrong:
+File name and line number 📄
+Error message (like “Trying to get property of non-object”) ⚠️
+The time it happened ⏰
+Which user got it 🧑‍💻
+What page they were visiting 🌍
+
+
+
+
+
+
+
+Official Composer command :  composer require sentry/sentry-laravel   (not running php 7.4.33 and larvel 5.8))
+
+For Laravel 5.8.38 + PHP 7.4.33,
+
+composer require sentry/sentry-laravel:^1.0 --with-all-dependencies   (run successfully )
+
+
+
+
+ 3 . Laravel Security Checker for vulnerability assessment
+
+Purpose:
+
+Checks your composer dependencies for known security vulnerabilities.
+Ensures your Laravel app uses safe packages.
+
+
+
+   composer require --dev enlightn/security-checker   (run successfully)
+
+after running this.
+to check the  that is exit in vs code or not.
+
+
+
+vendor/bin/security-checker security:check
+
+
+
+
+
+
+ WebTechFusion
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
